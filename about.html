@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Typing Bharat - हमारे बारे में</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Common Styles (from index.html and other pages) */
+    @font-face {
+      font-family: 'Kruti Dev 010';
+      src: local('Kruti Dev 010'), 
+           url('https://cdn.jsdelivr.net/gh/gvp/gvp-word-addin@master/Fonts/devanagari/Kruti%20Dev%20010/K010.TTF') format('truetype');
+      font-display: swap;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+    body {
+      background: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.dark-mode {
+      background: #222;
+      color: #f0f0f0;
+    }
+    /* UPDATED HEADER AND FOOTER STYLING */
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      flex-wrap: wrap;
+    }
+    .dark-mode header, .dark-mode footer {
+      background: #111;
+    }
+    #logo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      flex-grow: 1;
+    }
+
+    /* Back Button Styling */
+    .back-button-container {
+      padding: 10px 20px;
+      width: 100%;
+    }
+    .back-button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .back-button:hover {
+      background: #d0d0d0;
+    }
+    .dark-mode .back-button {
+      background: #444;
+      color: #fff;
+      border: 1px solid #666;
+    }
+    .dark-mode .back-button:hover {
+      background: #555;
+    }
+
+    /* Page Specific Styling */
+    .about-content {
+      flex: 1;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .dark-mode .about-content {
+      background: #2b2b2b;
+      color: #f0f0f0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .about-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #007bff;
+      text-align: center;
+    }
+    .dark-mode .about-content h1 {
+      color: #00bcd4;
+    }
+    .about-content .slogan {
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 25px;
+    }
+    .dark-mode .about-content .slogan {
+        color: #ccc;
+    }
+
+    .about-content h2 {
+      font-size: 1.8rem;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: #007bff;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    .dark-mode .about-content h2 {
+      color: #00bcd4;
+      border-color: #444;
+    }
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+    .about-content ul {
+      list-style-type: disc;
+      text-align: left;
+      margin: 0 0 20px 20px;
+      padding-left: 0;
+    }
+    .about-content ul li {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+    .about-content strong {
+      color: #555;
+    }
+    .dark-mode .about-content strong {
+      color: #ccc;
+    }
+    .contact-info {
+        margin-top: 20px;
+        line-height: 1.8;
+    }
+    .contact-info a {
+        color: #007bff;
+        text-decoration: none;
+    }
+    .dark-mode .contact-info a {
+        color: #00bcd4;
+    }
+    .contact-info a:hover {
+        text-decoration: underline;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        header, footer {
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+        #logo {
+            font-size: 18px;
+        }
+        .about-content {
+            padding: 20px;
+            margin: 10px auto;
+        }
+        .about-content h1 {
+            font-size: 2rem;
+        }
+        .about-content h2 {
+            font-size: 1.6rem;
+        }
+        .about-content p, .about-content ul li {
+            font-size: 1rem;
+        }
+    }
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+        .back-button-container {
+            padding: 5px 10px;
+        }
+        .about-content {
+            padding: 15px;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="liveTime"></div>
+    <div id="logo">Typing Bharat</div>
+    <div id="liveDate"></div>
+  </header>
+
+  <div class="back-button-container">
+    <a href="main.html" class="back-button">🔙 होम</a>
+  </div>
+
+  <div class="about-content">
+    <h1>हमारे बारे में</h1>
+    <p class="slogan">"देश में बना, देश के लिए – Typing Bharat"</p>
+    
+    <p>टाइपिंग भारत में आपका स्वागत है! हमारा मिशन आपको हिंदी और अंग्रेजी दोनों भाषाओं में अपनी टाइपिंग गति और सटीकता में सुधार करने में मदद करना है। हम मानते हैं कि कुशल टाइपिंग आज के डिजिटल युग में एक आवश्यक कौशल है, और हमारा प्लेटफॉर्म आपको प्रभावी ढंग से अभ्यास करने के लिए एक उपयोगकर्ता-अनुकूल वातावरण प्रदान करने के लिए डिज़ाइन किया गया है।</p>
+    <p>हमारा लक्ष्य एक सहज सीखने का अनुभव प्रदान करना है, चाहे आप एक शुरुआती हों जो मूल बातें सीखना चाहते हों या एक अनुभवी टाइपिस्ट हों जो अपनी गति को बढ़ाना चाहते हों। हमारे विभिन्न प्रकार के पाठ (lessons) और अभ्यास मॉड्यूल आपकी प्रगति में मदद करने के लिए बनाए गए हैं।</p>
+
+    <h2>Typing Bharat की विशिष्टता:</h2>
+    <p>Typing Bharat एक पूर्णतः भारतीय हिंदी और अंग्रेज़ी टाइपिंग ट्यूटर है, जिसे छात्रों, प्रतियोगी परीक्षाओं के उम्मीदवारों और टाइपिंग सीखने वालों की ज़रूरतों को ध्यान में रखकर बनाया गया है। इसका उद्देश्य भारत के हर कोने में टाइपिंग शिक्षा को सरल, सुलभ और प्रभावशाली बनाना है।</p>
+
+    <h2>हमारी प्रमुख विशेषताएं:</h2>
+    <ul>
+      <li><strong>हिंदी टाइपिंग:</strong> Kruti Dev 010 फॉन्ट में विशेष सपोर्ट।</li>
+      <li><strong>अंग्रेज़ी टाइपिंग:</strong> Calibri फॉन्ट के साथ सहज अभ्यास।</li>
+      <li><strong>विस्तृत रिपोर्टिंग:</strong> Real-time speed, accuracy, WPM, Net WPM और error रिपोर्ट।</li>
+      <li><strong>पूर्णतः ऑफलाइन सपोर्ट:</strong> एक बार डाउनलोड या एक्सेस के बाद, टाइपिंग के लिए किसी इंटरनेट की आवश्यकता नहीं।</li>
+      <li><strong>अनुकूलन योग्य पाठ:</strong> अपनी ज़रूरत के अनुसार अभ्यास करने के लिए अपने स्वयं के पाठ पेस्ट करें।</li>
+      <li><strong>टाइमर मोड:</strong> अपनी समयबद्ध टाइपिंग कौशल का परीक्षण करें।</li>
+      <li><strong>वास्तविक समय की प्रगति ट्रैकिंग:</strong> अपनी गति और सटीकता को तुरंत देखें।</li>
+      <li><strong>डार्क मोड:</strong> कम रोशनी की स्थिति में आरामदायक टाइपिंग के लिए।</li>
+      <li><strong>ऑटो स्क्रॉल और हाइलाइटिंग:</strong> आपके अभ्यास को आसान बनाने के लिए सहायक सुविधाएँ।</li>
+    </ul>
+
+    <h2>हमारा मिशन और लक्ष्य:</h2>
+    <p>हमारा लक्ष्य है कि हर छात्र, प्रतियोगी और प्रोफेशनल बिना किसी खर्च के गुणवत्तापूर्ण टाइपिंग प्रैक्टिस कर सके। हम तकनीक को सरल बनाकर भारत को डिजिटल रूप से सशक्त बनाना चाहते हैं। हम आपकी प्रतिक्रिया को महत्व देते हैं और आपके टाइपिंग अनुभव को बेहतर बनाने के लिए लगातार काम कर रहे हैं।</p>
+
+    <h2>निर्माता:</h2>
+    <p>Typing Bharat की शुरुआत <strong>कमलेश बूरी</strong> द्वारा मई 2025 में की गई।</p>
+
+    <h2>हम किसके लिए हैं:</h2>
+    <ul>
+      <li>छात्र</li>
+      <li>प्रतियोगी परीक्षा अभ्यर्थी</li>
+      <li>कोचिंग सेंटर</li>
+      <li>शॉर्टहैंड और टाइपिंग सीखने वाले</li>
+      <li>कोई भी जो अपनी टाइपिंग कौशल में सुधार करना चाहता है।</li>
+    </ul>
+
+    <h2>संपर्क करें:</h2>
+    <div class="contact-info">
+      <p>📧 Email: <a href="mailto:bharatyping@gmail.com">typingbharat@gmail.com</a></p>
+      <p>📧 Email: <a href="mailto:typingbharat@zohomai.in">typingbharat@zohomai.in</a></p>
+      <p>📱 WhatsApp: <a href="https://wa.me/917597793661">+91 7597793661</a></p>
+      <p>🌐 Website: <a href="https://typingbharat.in" target="_blank">typingbharat.in</a></p>
+      <p>📍स्थान: झुंझुनूं, राजस्थान</p>
+      <p>यदि आपके कोई सुझाव या प्रश्न हैं, तो कृपया हमसे संपर्क करने में संकोच न करें।</p>
+        <a href="contact.html">हमसे संपर्क करें</a>
+    </div>
+  </div>
+
+  <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+  <script>
+    // Live Time and Date
+    const liveTime = document.getElementById('liveTime');
+    const liveDate = document.getElementById('liveDate');
+    setInterval(() => {
+      const now = new Date();
+      liveTime.innerText = now.toLocaleTimeString();
+      liveDate.innerText = now.toLocaleDateString();
+    }, 1000);
+
+    // Dark Mode Toggle (just for consistency, though no toggle button on this page)
+    const darkModeToggle = document.createElement('input'); // Create dummy element
+    darkModeToggle.type = 'checkbox';
+    darkModeToggle.id = 'darkModeToggle'; // Assign ID
+
+    // Apply dark mode if already set in localStorage
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

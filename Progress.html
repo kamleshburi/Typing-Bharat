@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Typing Bharat - प्रगति ट्रैकिंग</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Common Styles (from other pages) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+    body {
+      background: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.dark-mode {
+      background: #222;
+      color: #f0f0f0;
+    }
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      flex-wrap: wrap;
+    }
+    .dark-mode header, .dark-mode footer {
+      background: #111;
+    }
+    #logo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      flex-grow: 1;
+    }
+
+    /* Back Button Styling */
+    .back-button-container {
+      padding: 10px 20px;
+      width: 100%;
+    }
+    .back-button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .back-button:hover {
+      background: #d0d0d0;
+    }
+    .dark-mode .back-button {
+      background: #444;
+      color: #fff;
+      border: 1px solid #666;
+    }
+    .dark-mode .back-button:hover {
+      background: #555;
+    }
+
+    /* Page Specific Styling */
+    .progress-content {
+      flex: 1;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow-y: auto;
+    }
+    .dark-mode .progress-content {
+      background: #2b2b2b;
+      color: #f0f0f0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .progress-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #007bff;
+      text-align: center;
+    }
+    .dark-mode .progress-content h1 {
+      color: #00bcd4;
+    }
+    .progress-info {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .progress-info p {
+        font-size: 1.2rem;
+        margin: 5px 0;
+    }
+    .progress-table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+    .progress-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 1rem;
+    }
+    .progress-table th, .progress-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+    }
+    .dark-mode .progress-table th, .dark-mode .progress-table td {
+        border-color: #444;
+    }
+    .progress-table thead th {
+      background-color: #007bff;
+      color: #fff;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+    }
+    .dark-mode .progress-table thead th {
+        background-color: #00bcd4;
+    }
+    .progress-table tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    .dark-mode .progress-table tbody tr:nth-child(even) {
+        background-color: #333;
+    }
+    .progress-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+    .dark-mode .progress-table tbody tr:hover {
+        background-color: #444;
+    }
+    .progress-table .wpm {
+        font-weight: bold;
+        color: #007bff;
+    }
+    .dark-mode .progress-table .wpm {
+        color: #00bcd4;
+    }
+
+    /* Chart Styling */
+    .progress-chart {
+        margin-top: 40px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 300px;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        header, footer {
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+        #logo {
+            font-size: 18px;
+        }
+        .progress-content {
+            padding: 20px;
+            margin: 10px auto;
+        }
+        .progress-content h1 {
+            font-size: 2rem;
+        }
+        .progress-info p {
+            font-size: 1rem;
+        }
+        .progress-table th, .progress-table td {
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div id="liveTime"></div>
+    <div id="logo">Typing Bharat</div>
+    <div id="liveDate"></div>
+  </header>
+
+  <div class="back-button-container">
+    <a href="main.html" class="back-button">🔙 होम</a>
+  </div>
+
+  <div class="progress-content">
+    <h1>प्रगति ट्रैकिंग</h1>
+    <div class="progress-info">
+      <p>उपयोगकर्ता: <strong id="username-display">अतिथि</strong></p>
+      <p>कुल पूर्ण किए गए टेस्ट: <strong id="total-tests">0</strong></p>
+      <p>औसत WPM: <strong id="avg-wpm">0</strong></p>
+    </div>
+
+    <div class="progress-table-container">
+        <table class="progress-table">
+            <thead>
+                <tr>
+                    <th>दिनांक</th>
+                    <th>समय</th>
+                    <th>पाठ सं.</th>
+                    <th>गति (WPM)</th>
+                    <th>सटीकता (%)</th>
+                </tr>
+            </thead>
+            <tbody id="progress-body">
+                </tbody>
+        </table>
+    </div>
+
+    <div class="progress-chart">
+        <h2>गति (WPM) का ग्राफ</h2>
+        <div class="chart-container">
+            <canvas id="wpmChart"></canvas>
+        </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+  <script>
+    // Live Time and Date
+    const liveTime = document.getElementById('liveTime');
+    const liveDate = document.getElementById('liveDate');
+    setInterval(() => {
+      const now = new Date();
+      liveTime.innerText = now.toLocaleTimeString();
+      liveDate.innerText = now.toLocaleDateString();
+    }, 1000);
+
+    // Dark Mode Logic
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+    
+    // --- Progress Tracking Logic ---
+    const usernameDisplay = document.getElementById('username-display');
+    const totalTestsDisplay = document.getElementById('total-tests');
+    const avgWPMDisplay = document.getElementById('avg-wpm');
+    const progressBody = document.getElementById('progress-body');
+    const ctx = document.getElementById('wpmChart').getContext('2d');
+
+    // Sample Data for a user (This would be fetched from localStorage)
+    const currentUsername = "Kamlesh Buri"; // Replace with actual logged-in user
+    
+    // A sample function to get user's progress data from localStorage
+    function getProgressData(username) {
+        const allProgress = JSON.parse(localStorage.getItem('typingProgress')) || {};
+        return allProgress[username] || [];
+    }
+
+    // A sample function to save data after a test (You would integrate this into your typing page)
+    /*
+    function saveTestResult(username, lessonNo, wpm, accuracy) {
+        const allProgress = JSON.parse(localStorage.getItem('typingProgress')) || {};
+        if (!allProgress[username]) {
+            allProgress[username] = [];
+        }
+
+        const now = new Date();
+        const newResult = {
+            date: now.toLocaleDateString(),
+            time: now.toLocaleTimeString(),
+            lessonNo: lessonNo,
+            wpm: wpm,
+            accuracy: accuracy
+        };
+        allProgress[username].push(newResult);
+        localStorage.setItem('typingProgress', JSON.stringify(allProgress));
+    }
+    // Example call from a typing test page:
+    // saveTestResult('Kamlesh Buri', 5, 65, 98.2);
+    */
+
+    function renderProgress() {
+        // Fetch data for the current user
+        const progressData = getProgressData(currentUsername);
+
+        // Update summary info
+        usernameDisplay.textContent = currentUsername;
+        totalTestsDisplay.textContent = progressData.length;
+        
+        let totalWPM = 0;
+        if (progressData.length > 0) {
+            totalWPM = progressData.reduce((sum, test) => sum + test.wpm, 0);
+            avgWPMDisplay.textContent = (totalWPM / progressData.length).toFixed(2);
+        }
+
+        // Render table rows
+        progressBody.innerHTML = '';
+        progressData.forEach(test => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${test.date}</td>
+                <td>${test.time}</td>
+                <td>${test.lessonNo}</td>
+                <td class="wpm">${test.wpm}</td>
+                <td>${test.accuracy.toFixed(2)}</td>
+            `;
+            progressBody.appendChild(row);
+        });
+
+        // Prepare data for the chart
+        const wpmData = progressData.map(test => test.wpm);
+        const labels = progressData.map((test, index) => `${test.date} (${index + 1})`);
+        
+        const chartConfig = {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'गति (WPM)',
+                    data: wpmData,
+                    borderColor: '#007bff',
+                    backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'टेस्ट'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'WPM'
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+
+        new Chart(ctx, chartConfig);
+    }
+    
+    window.addEventListener('load', renderProgress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Typing Bharat - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  
+  <style>
+    /* Common Styles */
+    @font-face {
+      font-family: 'San Francisco';
+      src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff') format('woff');
+      font-display: swap;
+    }
+    
+    @font-face {
+      font-family: 'Kruti Dev 010';
+      src: local('Kruti Dev 010'), 
+           url('https://cdn.jsdelivr.net/gh/gvp/gvp-word-addin@master/Fonts/devanagari/Kruti%20Dev%20010/K010.TTF') format('truetype');
+      font-display: swap;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+    body {
+      background: #f5f5f5;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    body.dark-mode {
+      background: #222;
+      color: #f0f0f0;
+    }
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .dark-mode header, .dark-mode footer {
+      background: #111;
+    }
+    #logo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      flex-grow: 1;
+    }
+
+    /* UPDATED: Hamburger Menu Container and Styling */
+    .menu-button-container {
+        display: flex;
+        justify-content: flex-end; /* Align to the right */
+        padding: 10px 20px; /* Match header padding for alignment */
+        width: 100%;
+    }
+    .hamburger-menu {
+        font-size: 28px;
+        color: #fff;
+        background: #007bff; /* Button background color */
+        border-radius: 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+        z-index: 2;
+        transition: background 0.3s ease;
+        display: inline-block; /* To contain the background and padding */
+    }
+    .hamburger-menu:hover {
+        background: #0056b3;
+    }
+    .dark-mode .hamburger-menu {
+        background: #00bcd4;
+    }
+    .dark-mode .hamburger-menu:hover {
+        background: #008c9e;
+    }
+
+    /* Main Content Styles */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.3s ease;
+    }
+    
+    /* Typing Animation */
+    .typing-container {
+      height: 100px;
+      margin-bottom: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .typing-text {
+      font-family: 'San Francisco', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 4rem;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .typing-text::after {
+      content: "|";
+      position: absolute;
+      right: -10px;
+      animation: blink 0.7s infinite;
+      color: currentColor;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    /* Cards Container */
+    .cards-container {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      width: 100%;
+      max-width: 900px;
+    }
+    
+    /* Card Styles */
+    .card {
+      width: 350px;
+      height: 220px;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0px 0px 10px cyan, 0px 0px 10px cyan;
+      cursor: pointer;
+      transition: transform 0.4s, box-shadow 0.4s;
+      padding: 20px;
+      text-align: center;
+    }
+    .dark-mode .card {
+      background: #333;
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    
+    .card:hover {
+      transform: translateY(-20px);
+      box-shadow: 0px 0px 15px cyan, 0px 0px 15px cyan inset;
+    }
+    .dark-mode .card:hover {
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+    
+    .card-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    
+    /* Hindi Card Specific Styles */
+    .hindi-card .card-desc {
+      font-family: 'Kruti Dev 010', Arial;
+    }
+    
+    /* English Card Specific Styles */
+    .english-card .card-desc {
+      font-family: 'Calibri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .card-desc {
+      font-size: 1.1rem;
+      color: #666;
+    }
+    .dark-mode .card-desc {
+      color: #aaa;
+    }
+
+    /* --- Side Navigation (Hamburger Menu) Styles --- */
+    .side-nav {
+        height: 100%;
+        width: 0;
+        position: fixed;
+        z-index: 1001;
+        top: 0;
+        right: 0;
+        background-color: #333;
+        overflow-x: hidden;
+        transition: 0.5s;
+        padding-top: 60px;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .dark-mode .side-nav {
+        background-color: #1a1a1a;
+    }
+
+    .side-nav.active {
+        width: 250px;
+    }
+
+    .side-nav .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 25px;
+        font-size: 36px;
+        margin-left: 50px;
+        color: #fff;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .side-nav .close-btn:hover {
+        color: #007bff;
+    }
+
+    .side-nav a {
+        padding: 8px 8px 8px 32px;
+        text-decoration: none;
+        font-size: 20px;
+        color: #ddd;
+        display: block;
+        transition: 0.3s;
+        width: 100%;
+    }
+
+    .side-nav a:hover {
+        color: #f1f1f1;
+        background-color: #555;
+    }
+    .dark-mode .side-nav a:hover {
+        background-color: #2b2b2b;
+    }
+
+    /* Dark Mode Toggle & Logout Button in Side Nav */
+    .side-nav .top-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0 20px 20px 32px;
+        border-bottom: 1px solid #555;
+        margin-bottom: 15px;
+    }
+    .side-nav .dark-mode-toggle-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-size: 18px;
+    }
+
+    /* The switch - from W3Schools */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 45px;
+      height: 25px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      -webkit-transition: .4s;
+      transition: .4s;
+      border-radius: 25px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      -webkit-transition: .4s;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #007bff;
+    }
+    .dark-mode input:checked + .slider {
+        background-color: #00bcd4;
+    }
+    input:focus + .slider {
+      box-shadow: 0 0 1px #007bff;
+    }
+    input:checked + .slider:before {
+      -webkit-transform: translateX(18px);
+      -ms-transform: translateX(18px);
+      transform: translateX(18px);
+    }
+
+    .side-nav .logout-btn-nav {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s ease;
+        margin-left: 10px;
+    }
+    .side-nav .logout-btn-nav:hover {
+        background: #c82333;
+    }
+    
+    @media screen and (max-width: 650px){
+        .side-nav.active {
+            width: 100%;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="liveTime"></div>
+    <div id="logo">Typing भारत</div>
+    <div id="liveDate"></div>
+  </header>
+  
+  <div class="menu-button-container">
+      <div class="hamburger-menu" id="hamburgerMenu">&#9776;</div>
+  </div>
+
+  <div class="main-content" id="mainContent">
+    <div class="typing-container">
+      <div class="typing-text" id="animatedTitle"></div>
+    </div>
+    
+    <div class="cards-container">
+      <div class="card hindi-card" onclick="location.href='hindi-typing.html'">
+        <div class="card-title">हिंदी टाइपिंग</div>
+        <div class="card-desc">हिंदी टाइपिंग का अभ्यास करें</div>
+      </div>
+      
+      <div class="card english-card" onclick="location.href='english-typing.html'">
+        <div class="card-title">English Typing</div>
+        <div class="card-desc">Practice English typing</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+  <div id="sideNav" class="side-nav">
+    <a href="javascript:void(0)" class="close-btn" id="closeSideNav">&times;</a>
+    <div class="top-controls">
+        <div class="dark-mode-toggle-container">
+            <span>Dark Mode</span>
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+        <button id="logoutBtn" class="logout-btn-nav">Logout</button>
+    </div>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms & Conditions</a>
+    <a href="settings.html">Settings</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="progress.html">Progress Report</a>
+  </div>
+
+  <script>
+    // --- Common JavaScript ---
+    // Live Time and Date
+    const liveTime = document.getElementById('liveTime');
+    const liveDate = document.getElementById('liveDate');
+    setInterval(() => {
+      const now = new Date();
+      liveTime.innerText = now.toLocaleTimeString();
+      liveDate.innerText = now.toLocaleDateString();
+    }, 1000);
+
+    // Typing Animation with color changes
+    const titleElement = document.getElementById('animatedTitle');
+    const titleText = "Typing भारत";
+    const colors = ['#FF5733', '#33FF57', '#3357FF', '#F333FF', '#33FFF5', '#FF33A8', '#007991', '#78ffd6', '#F2994A', '#F2C94C', '#642B73', '#C6426E', '#1c92d2', '#636FA4', '#DCE35B', '#45B649',];
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 150;
+    let currentColorIndex = 0;
+    let animationCycle = 0;
+
+    function typeTitle() {
+      if (animationCycle === 0) {
+        titleElement.style.color = '#FF0000';
+        titleElement.textContent = titleText.substring(0, charIndex);
+      } else if (animationCycle === 1) {
+        titleElement.style.color = '#0000FF';
+        titleElement.textContent = titleText.substring(0, charIndex);
+      } else {
+        const color = colors[currentColorIndex];
+        titleElement.style.color = color;
+        titleElement.textContent = titleText.substring(0, charIndex);
+      }
+      
+      if (!isDeleting && charIndex < titleText.length) {
+        charIndex++;
+        setTimeout(typeTitle, typingSpeed);
+      } else if (isDeleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeTitle, typingSpeed / 2);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) {
+          animationCycle++;
+          if (animationCycle > 1) {
+            currentColorIndex = (currentColorIndex + 1) % colors.length;
+          }
+          setTimeout(typeTitle, 1000);
+        } else {
+          setTimeout(typeTitle, typingSpeed);
+        }
+      }
+    }
+    
+    // Start animation on page load
+    window.addEventListener('load', () => {
+        typeTitle();
+    });
+
+
+    // --- Side Navigation JavaScript ---
+    const hamburgerMenu = document.getElementById('hamburgerMenu');
+    const sideNav = document.getElementById('sideNav');
+    const closeSideNav = document.getElementById('closeSideNav');
+    const logoutBtnNav = document.getElementById('logoutBtn');
+
+    hamburgerMenu.addEventListener('click', () => {
+        sideNav.classList.add('active');
+    });
+
+    closeSideNav.addEventListener('click', () => {
+        sideNav.classList.remove('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (sideNav.classList.contains('active') && !sideNav.contains(e.target) && !hamburgerMenu.contains(e.target)) {
+            sideNav.classList.remove('active');
+        }
+    });
+
+    // --- Dark Mode Toggle Logic ---
+    const darkModeToggle = document.getElementById('darkModeToggle');
+
+    darkModeToggle.addEventListener('change', function() {
+        document.body.classList.toggle('dark-mode', this.checked);
+        localStorage.setItem('darkMode', this.checked);
+    });
+
+    // Initialize dark mode from localStorage for all pages
+    function initializeDarkMode() {
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.checked = true;
+        } else {
+            document.body.classList.remove('dark-mode');
+            darkModeToggle.checked = false;
+        }
+    }
+    window.addEventListener('load', initializeDarkMode);
+
+    // --- Logout Logic ---
+    logoutBtnNav.addEventListener('click', () => {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('currentUser');
+        alert('Logged out successfully!');
+        sideNav.classList.remove('active');
+        // Redirect to the login/signup page after logout
+        window.location.href = 'index.html'; 
+    });
+
+  </script>
+</body>
+</html>

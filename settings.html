@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Typing Bharat - सेटिंग्स</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Common Styles (from other pages) */
+    @font-face {
+      font-family: 'Kruti Dev 010';
+      src: local('Kruti Dev 010'), 
+           url('https://cdn.jsdelivr.net/gh/gvp/gvp-word-addin@master/Fonts/devanagari/Kruti%20Dev%20010/K010.TTF') format('truetype');
+      font-display: swap;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+    body {
+      background: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.dark-mode {
+      background: #222;
+      color: #f0f0f0;
+    }
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      flex-wrap: wrap;
+    }
+    .dark-mode header, .dark-mode footer {
+      background: #111;
+    }
+    #logo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 25px;
+      flex-grow: 1;
+    }
+
+    /* Back Button Styling */
+    .back-button-container {
+      padding: 10px 20px;
+      width: 100%;
+    }
+    .back-button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .back-button:hover {
+      background: #d0d0d0;
+    }
+    .dark-mode .back-button {
+      background: #444;
+      color: #fff;
+      border: 1px solid #666;
+    }
+    .dark-mode .back-button:hover {
+      background: #555;
+    }
+
+    /* Page Specific Styling */
+    .settings-content {
+      flex: 1;
+      max-width: 1600px;
+      margin: 20px;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow-y: auto;
+    }
+    .dark-mode .settings-content {
+      background: #2b2b2b;
+      color: #f0f0f0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .settings-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #007bff;
+      text-align: center;
+    }
+    .dark-mode .settings-content h1 {
+      color: #00bcd4;
+    }
+    .settings-section {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+    }
+    .dark-mode .settings-section {
+        border-color: #444;
+    }
+    .settings-section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: #555;
+    }
+    .dark-mode .settings-section h2 {
+        color: #ccc;
+    }
+    .setting-item {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+    }
+    .setting-item label {
+        font-size: 1rem;
+        margin-bottom: 5px;
+    }
+    .setting-item input[type="text"],
+    .setting-item input[type="password"],
+    .setting-item input[type="email"],
+    .setting-item select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+        background: #f9f9f9;
+        color: #333;
+    }
+    .dark-mode .setting-item input,
+    .dark-mode .setting-item select {
+        background: #444;
+        color: #f0f0f0;
+        border-color: #666;
+    }
+    .setting-item button, .action-button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    .save-btn {
+        background-color: #28a745;
+        color: #fff;
+    }
+    .save-btn:hover {
+        background-color: #218838;
+    }
+    .action-button.reset-btn {
+        background-color: #ffc107;
+        color: #333;
+    }
+    .action-button.reset-btn:hover {
+        background-color: #e0a800;
+    }
+    .action-button.delete-btn {
+        background-color: #dc3545;
+        color: #fff;
+    }
+    .action-button.delete-btn:hover {
+        background-color: #c82333;
+    }
+    .action-button.logout-btn {
+        background-color: #007bff;
+        color: #fff;
+    }
+    .action-button.logout-btn:hover {
+        background-color: #0056b3;
+    }
+    .setting-item .message {
+        margin-top: 5px;
+        font-size: 0.9rem;
+    }
+    .setting-item .success-msg {
+        color: green;
+    }
+    .setting-item .error-msg {
+        color: red;
+    }
+    .legal-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .legal-links a {
+        color: #007bff;
+        text-decoration: none;
+        font-size: 1.1rem;
+    }
+    .dark-mode .legal-links a {
+        color: #00bcd4;
+    }
+    .legal-links a:hover {
+        text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="liveTime"></div>
+    <div id="logo">Typing Bharat</div>
+    <div id="liveDate"></div>
+  </header>
+
+  <div class="back-button-container">
+    <a href="main.html" class="back-button">🔙 होम</a>
+  </div>
+
+  <div class="settings-content">
+    <h1>सेटिंग्स</h1>
+
+    <div class="settings-section">
+      <h2>प्रोफ़ाइल सेटिंग्स</h2>
+      <div class="setting-item">
+        <label for="changeNameInput">नाम बदलें</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="changeNameInput" placeholder="नया नाम दर्ज करें">
+            <button class="save-btn" onclick="changeName()">बदलें</button>
+        </div>
+        <span class="message" id="nameMessage"></span>
+      </div>
+      <div class="setting-item">
+        <label for="changeEmailInput">ईमेल बदलें</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="email" id="changeEmailInput" placeholder="नया ईमेल दर्ज करें">
+            <button class="save-btn" onclick="changeEmail()">बदलें</button>
+        </div>
+        <span class="message" id="emailMessage"></span>
+      </div>
+      <div class="setting-item">
+        <label for="oldPasswordInput">पासवर्ड बदलें</label>
+        <input type="password" id="oldPasswordInput" placeholder="पुराना पासवर्ड">
+        <input type="password" id="newPasswordInput" placeholder="नया पासवर्ड">
+        <input type="password" id="confirmNewPasswordInput" placeholder="नए पासवर्ड की पुष्टि करें">
+        <div style="margin-top: 10px;">
+            <button class="save-btn" onclick="changePassword()">बदलें</button>
+        </div>
+        <span class="message" id="passwordMessage"></span>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>एप्लीकेशन सेटिंग्स</h2>
+      <div class="setting-item">
+        <label for="languageSelect">भाषा</label>
+        <select id="languageSelect" onchange="changeLanguage()">
+          <option value="hindi">हिंदी</option>
+          <option value="english">English</option>
+        </select>
+        <span class="message" id="languageMessage"></span>
+      </div>
+      <div class="setting-item">
+        <label for="fontSizeSelect">अक्षर आकार</label>
+        <select id="fontSizeSelect" onchange="changeFontSize()">
+          <option value="16px">सामान्य</option>
+          <option value="14px">छोटा</option>
+          <option value="18px">बड़ा</option>
+          <option value="20px">बहुत बड़ा</option>
+        </select>
+        <div id="sampleText" style="margin-top: 10px;">यह टेक्स्ट का आकार है।</div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>डेटा और सुरक्षा</h2>
+      <div class="setting-item">
+        <button class="action-button reset-btn" onclick="resetProgressData()">प्रगति डेटा रीसेट करें</button>
+      </div>
+      <div class="setting-item">
+        <button class="action-button delete-btn" onclick="deleteAccount()">खाता हटाएँ</button>
+      </div>
+      <div class="setting-item">
+        <button class="action-button logout-btn" onclick="logout()">लॉग आउट</button>
+      </div>
+    </div>
+    
+    <div class="settings-section">
+      <h2>कानूनी जानकारी और सहायता</h2>
+      <div class="legal-links">
+        <a href="terms.html">नियम और शर्तें</a>
+        <a href="privacy.html">गोपनीयता नीति</a>
+        <a href="about.html">हमारे बारे में</a>
+      </div>
+    </div>
+
+  </div>
+
+ <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+
+  <script>
+    // --- Common JavaScript ---
+    const liveTime = document.getElementById('liveTime');
+    const liveDate = document.getElementById('liveDate');
+    setInterval(() => {
+      const now = new Date();
+      liveTime.innerText = now.toLocaleTimeString();
+      liveDate.innerText = now.toLocaleDateString();
+    }, 1000);
+
+    // Dark Mode Logic
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // --- Mock User Data (for demonstration) ---
+    // In a real app, this would be set during login/signup
+    if (!localStorage.getItem('currentUser')) {
+      const dummyUsers = [
+        { username: "KamleshBuriMandasi", email: "kamaleshburi@gmail.com", password: "password1234" },
+        { username: "Guest", email: "guest@example.com", password: "guest" }
+      ];
+      localStorage.setItem('users', JSON.stringify(dummyUsers));
+      localStorage.setItem('currentUser', JSON.stringify({ username: "KamleshBuriMandasi", email: "kamaleshburi@gmail.com" }));
+    }
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    // --- 1. Change Name ---
+    function changeName() {
+        const newName = document.getElementById('changeNameInput').value;
+        const messageDiv = document.getElementById('nameMessage');
+        if (newName && newName !== currentUser.username) {
+            currentUser.username = newName;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            messageDiv.textContent = "नाम सफलतापूर्वक बदल दिया गया।";
+            messageDiv.className = "message success-msg";
+        } else {
+            messageDiv.textContent = "कृपया एक नया नाम दर्ज करें।";
+            messageDiv.className = "message error-msg";
+        }
+    }
+
+    // --- 2. Change Password ---
+    function changePassword() {
+        const oldPass = document.getElementById('oldPasswordInput').value;
+        const newPass = document.getElementById('newPasswordInput').value;
+        const confirmPass = document.getElementById('confirmNewPasswordInput').value;
+        const messageDiv = document.getElementById('passwordMessage');
+
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        let userToUpdate = users.find(user => user.username === currentUser.username);
+
+        if (!userToUpdate || userToUpdate.password !== oldPass) {
+            messageDiv.textContent = "पुराना पासवर्ड गलत है।";
+            messageDiv.className = "message error-msg";
+        } else if (newPass.length < 6) {
+            messageDiv.textContent = "नया पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।";
+            messageDiv.className = "message error-msg";
+        } else if (newPass !== confirmPass) {
+            messageDiv.textContent = "नए पासवर्ड की पुष्टि मेल नहीं खाती।";
+            messageDiv.className = "message error-msg";
+        } else {
+            userToUpdate.password = newPass;
+            localStorage.setItem('users', JSON.stringify(users));
+            messageDiv.textContent = "पासवर्ड सफलतापूर्वक बदल दिया गया।";
+            messageDiv.className = "message success-msg";
+            // Clear inputs
+            document.getElementById('oldPasswordInput').value = '';
+            document.getElementById('newPasswordInput').value = '';
+            document.getElementById('confirmNewPasswordInput').value = '';
+        }
+    }
+
+    // --- 3. Change Email ---
+    function changeEmail() {
+        const newEmail = document.getElementById('changeEmailInput').value;
+        const messageDiv = document.getElementById('emailMessage');
+        
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        let userToUpdate = users.find(user => user.username === currentUser.username);
+        
+        if (newEmail && newEmail !== userToUpdate.email) {
+            userToUpdate.email = newEmail;
+            currentUser.email = newEmail;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('users', JSON.stringify(users));
+            messageDiv.textContent = "ईमेल सफलतापूर्वक बदल दिया गया।";
+            messageDiv.className = "message success-msg";
+        } else {
+            messageDiv.textContent = "कृपया एक नया और वैध ईमेल दर्ज करें।";
+            messageDiv.className = "message error-msg";
+        }
+    }
+
+    // --- 4. Change Language ---
+    function changeLanguage() {
+      const selectedLang = document.getElementById('languageSelect').value;
+      localStorage.setItem('language', selectedLang);
+      alert("भाषा को " + (selectedLang === "hindi" ? "हिंदी" : "English") + " में बदल दिया गया।");
+      // For full language change, you would need to reload the page or use a language library
+    }
+    // Set language preference on load
+    document.getElementById('languageSelect').value = localStorage.getItem('language') || 'hindi';
+
+    // --- 5. Change Font Size ---
+    function changeFontSize() {
+      const selectedSize = document.getElementById('fontSizeSelect').value;
+      document.getElementById('sampleText').style.fontSize = selectedSize;
+      localStorage.setItem('typingFontSize', selectedSize);
+    }
+    // Set font size preference on load
+    const savedFontSize = localStorage.getItem('typingFontSize') || '16px';
+    document.getElementById('fontSizeSelect').value = savedFontSize;
+    document.getElementById('sampleText').style.fontSize = savedFontSize;
+
+
+    // --- 6. Reset Progress Data ---
+    function resetProgressData() {
+        if (confirm("क्या आप वाकई अपनी सारी प्रगति का डेटा हटाना चाहते हैं? यह कार्रवाई वापस नहीं ली जा सकती।")) {
+            const allProgress = JSON.parse(localStorage.getItem('typingProgress')) || {};
+            if (allProgress[currentUser.username]) {
+                delete allProgress[currentUser.username];
+                localStorage.setItem('typingProgress', JSON.stringify(allProgress));
+                alert("प्रगति का डेटा सफलतापूर्वक रीसेट कर दिया गया है।");
+            } else {
+                alert("कोई प्रगति डेटा मौजूद नहीं है।");
+            }
+        }
+    }
+
+    // --- 7. Delete Account ---
+    function deleteAccount() {
+        const userConfirmation = prompt("खाता हटाने के लिए, कृपया अपना पासवर्ड दर्ज करें:");
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const userToDelete = users.find(user => user.username === currentUser.username);
+
+        if (userToDelete && userToDelete.password === userConfirmation) {
+            if (confirm("चेतावनी! क्या आप वाकई अपना खाता हटाना चाहते हैं? यह कार्रवाई स्थायी है और वापस नहीं ली जा सकती।")) {
+                const updatedUsers = users.filter(user => user.username !== currentUser.username);
+                localStorage.setItem('users', JSON.stringify(updatedUsers));
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('isLoggedIn');
+                
+                // Also delete progress and leaderboard data for this user
+                const allProgress = JSON.parse(localStorage.getItem('typingProgress')) || {};
+                delete allProgress[currentUser.username];
+                localStorage.setItem('typingProgress', JSON.stringify(allProgress));
+
+                const leaderboardData = JSON.parse(localStorage.getItem('typingLeaderboard')) || [];
+                const updatedLeaderboard = leaderboardData.filter(user => user.username !== currentUser.username);
+                localStorage.setItem('typingLeaderboard', JSON.stringify(updatedLeaderboard));
+                
+                alert("आपका खाता सफलतापूर्वक हटा दिया गया है।");
+                window.location.href = 'index.html';
+            }
+        } else {
+            alert("पासवर्ड गलत है। खाता नहीं हटाया गया।");
+        }
+    }
+
+    // --- 8. Logout ---
+    function logout() {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('currentUser');
+      alert("आप सफलतापूर्वक लॉग आउट हो गए हैं।");
+      window.location.href = 'index.html';
+    }
+    
+  </script>
+</body>
+</html>

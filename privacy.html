@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Typing Bharat - गोपनीयता नीति</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Common Styles (from main.html and other pages) */
+    @font-face {
+      font-family: 'Kruti Dev 010';
+      src: local('Kruti Dev 010'), 
+           url('https://cdn.jsdelivr.net/gh/gvp/gvp-word-addin@master/Fonts/devanagari/Kruti%20Dev%20010/K010.TTF') format('truetype');
+      font-display: swap;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+    body {
+      background: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.dark-mode {
+      background: #222;
+      color: #f0f0f0;
+    }
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      flex-wrap: wrap;
+    }
+    .dark-mode header, .dark-mode footer {
+      background: #111;
+    }
+    #logo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      flex-grow: 1;
+    }
+
+    /* Back Button Styling */
+    .back-button-container {
+      padding: 10px 20px;
+      width: 100%;
+    }
+    .back-button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .back-button:hover {
+      background: #d0d0d0;
+    }
+    .dark-mode .back-button {
+      background: #444;
+      color: #fff;
+      border: 1px solid #666;
+    }
+    .dark-mode .back-button:hover {
+      background: #555;
+    }
+
+    /* Page Specific Styling */
+    .policy-content {
+      flex: 1;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow-y: auto; /* Enable scrolling for long content */
+    }
+    .dark-mode .policy-content {
+      background: #2b2b2b;
+      color: #f0f0f0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .policy-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #007bff;
+      text-align: center;
+    }
+    .dark-mode .policy-content h1 {
+      color: #00bcd4;
+    }
+    .policy-content h2 {
+      font-size: 1.8rem;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: #007bff;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    .dark-mode .policy-content h2 {
+      color: #00bcd4;
+      border-color: #444;
+    }
+    .policy-content p, .policy-content ul, .policy-content ol {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+    .policy-content ul, .policy-content ol {
+        margin-left: 20px;
+        padding-left: 0;
+    }
+    .policy-content ul li, .policy-content ol li {
+      margin-bottom: 8px;
+    }
+    .policy-content strong {
+      color: #555;
+    }
+    .dark-mode .policy-content strong {
+      color: #ccc;
+    }
+    .policy-content a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .dark-mode .policy-content a {
+      color: #00bcd4;
+    }
+    .policy-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        header, footer {
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+        #logo {
+            font-size: 18px;
+        }
+        .policy-content {
+            padding: 20px;
+            margin: 10px auto;
+        }
+        .policy-content h1 {
+            font-size: 2rem;
+        }
+        .policy-content h2 {
+            font-size: 1.6rem;
+        }
+        .policy-content p, .policy-content ul li, .policy-content ol li {
+            font-size: 1rem;
+        }
+    }
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+        .back-button-container {
+            padding: 5px 10px;
+        }
+        .policy-content {
+            padding: 15px;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="liveTime"></div>
+    <div id="logo">Typing Bharat</div>
+    <div id="liveDate"></div>
+  </header>
+
+  <div class="back-button-container">
+    <a href="main.html" class="back-button">🔙 होम</a>
+  </div>
+
+  <div class="policy-content">
+    <h1>Typing Bharat - गोपनीयता नीति</h1>
+    <p>आपकी गोपनीयता (privacy) हमारे लिए महत्वपूर्ण है। यह गोपनीयता नीति बताती है कि जब आप हमारी वेबसाइट और सेवाओं का उपयोग करते हैं तो हम आपकी जानकारी कैसे एकत्र, उपयोग, खुलासा और सुरक्षित रखते हैं।</p>
+
+    <h2>1. हम कौन सी जानकारी एकत्र करते हैं?</h2>
+    <p>जब आप Typing Bharat का उपयोग करते हैं, तो हम निम्नलिखित जानकारी एकत्र कर सकते हैं:</p>
+    <ul>
+        <li><strong>व्यक्तिगत जानकारी:</strong> जब आप खाता बनाते हैं, तो हम आपका नाम और ईमेल पता एकत्र करते हैं।</li>
+        <li><strong>तकनीकी जानकारी:</strong> हम आपके डिवाइस का आईपी एड्रेस, ब्राउज़र प्रकार, ऑपरेटिंग सिस्टम और आपके द्वारा हमारी वेबसाइट पर बिताए गए समय जैसी जानकारी एकत्र कर सकते हैं।</li>
+        <li><strong>प्रदर्शन डेटा:</strong> हम आपकी टाइपिंग गति (WPM), सटीकता (accuracy) और त्रुटियों (errors) से संबंधित डेटा एकत्र करते हैं ताकि हम आपको आपकी प्रगति दिखा सकें और हमारी सेवा को बेहतर बना सकें।</li>
+    </ul>
+
+    <h2>2. हम आपकी जानकारी का उपयोग कैसे करते हैं?</h2>
+    <p>हम आपकी जानकारी का उपयोग निम्नलिखित उद्देश्यों के लिए करते हैं:</p>
+    <ul>
+        <li>आपकी टाइपिंग प्रगति और स्कोर को ट्रैक करने और संग्रहीत करने के लिए।</li>
+        <li>आपको हमारी सेवाओं के बारे में महत्वपूर्ण अपडेट और जानकारी भेजने के लिए।</li>
+        <li>हमारी सेवाओं को बेहतर बनाने और नई सुविधाएँ विकसित करने के लिए।</li>
+        <li>किसी भी तकनीकी समस्या को हल करने और हमारी वेबसाइट की सुरक्षा बनाए रखने के लिए।</li>
+    </ul>
+
+    <h2>3. जानकारी का साझाकरण और प्रकटीकरण</h2>
+    <p>हम आपकी व्यक्तिगत जानकारी को किसी भी तीसरे पक्ष के साथ नहीं बेचते, व्यापार करते या किराए पर लेते हैं। हम केवल आपकी जानकारी को निम्नलिखित परिस्थितियों में साझा कर सकते हैं:</p>
+    <ul>
+        <li>कानूनी आवश्यकताओं का पालन करने के लिए, जैसे कि अदालत के आदेश या सरकारी अनुरोध का जवाब देना।</li>
+        <li>सेवा प्रदाताओं के साथ जो हमारी ओर से सेवाएँ प्रदान करते हैं (जैसे होस्टिंग, डेटा स्टोरेज)।</li>
+        <li>यदि हमें लगता है कि यह हमारी शर्तों और नीतियों को लागू करने के लिए आवश्यक है।</li>
+    </ul>
+
+    <h2>4. डेटा सुरक्षा</h2>
+    <p>हम आपकी जानकारी को अनधिकृत पहुंच, उपयोग या प्रकटीकरण से बचाने के लिए उचित सुरक्षा उपाय करते हैं। हालांकि, इंटरनेट पर डेटा ट्रांसमिशन का कोई भी तरीका 100% सुरक्षित नहीं है, इसलिए हम पूर्ण सुरक्षा की गारंटी नहीं दे सकते।</p>
+    
+    <h2>5. ऑफ़लाइन उपयोग</h2>
+    <p>Typing Bharat का ऑफ़लाइन उपयोग करने पर, आपकी टाइपिंग प्रगति का डेटा आपके डिवाइस पर स्थानीय रूप से संग्रहीत (stored locally) होता है। जब आप इंटरनेट से पुनः कनेक्ट होते हैं, तो यह डेटा आपके खाते से सिंक हो सकता है।</p>
+
+    <h2>6. आपकी सहमति</h2>
+    <p>हमारी सेवाओं का उपयोग करके, आप इस गोपनीयता नीति के लिए अपनी सहमति देते हैं।</p>
+    
+    <h2>7. नीति में बदलाव</h2>
+    <p>हम इस गोपनीयता नीति को समय-समय पर अपडेट कर सकते हैं। हम इन बदलावों को इस पेज पर पोस्ट करेंगे। आपको नियमित रूप से इस नीति की समीक्षा करने की सलाह दी जाती है।</p>
+
+    <h2>8. संपर्क करें</h2>
+    <p>यदि आपके इस गोपनीयता नीति के बारे में कोई प्रश्न हैं, तो कृपया हमसे <a href="contact.html">संपर्क करें</a>।</p>
+  </div>
+
+  <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+  <script>
+    // Live Time and Date
+    const liveTime = document.getElementById('liveTime');
+    const liveDate = document.getElementById('liveDate');
+    setInterval(() => {
+      const now = new Date();
+      liveTime.innerText = now.toLocaleTimeString();
+      liveDate.innerText = now.toLocaleDateString();
+    }, 1000);
+
+    // Dark Mode Toggle (for consistency, though no toggle button on this page)
+    const darkModeToggle = document.createElement('input');
+    darkModeToggle.type = 'checkbox';
+    darkModeToggle.id = 'darkModeToggle';
+
+    // Apply dark mode if already set in localStorage
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

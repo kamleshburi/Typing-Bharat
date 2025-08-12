@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Bharat - हमसे संपर्क करें</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* Common Styles (from index.html for consistency) */
+        @font-face {
+            font-family: 'San Francisco';
+            src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff') format('woff');
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Kruti Dev 010';
+            src: local('Kruti Dev 010'), 
+                 url('https://cdn.jsdelivr.net/gh/gvp/gvp-word-addin@master/Fonts/devanagari/Kruti%20Dev%20010/K010.TTF') format('truetype');
+            font-display: swap;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode {
+            background: #222;
+            color: #f0f0f0;
+        }
+        
+        /* UPDATED HEADER STYLING */
+        header, footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: #222;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        .dark-mode header, .dark-mode footer {
+            background: #111;
+        }
+        #logo {
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            flex-grow: 1;
+        }
+        
+        /* NEW BACK BUTTON STYLING (Copied from your tutor code) */
+        .back-button-container {
+            padding: 10px 20px;
+            width: 100%;
+        }
+        .back-button {
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            outline: none;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background: #e0e0e0;
+            color: #333;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .back-button:hover {
+            background: #d0d0d0;
+        }
+        .dark-mode .back-button {
+            background: #444;
+            color: #fff;
+            border: 1px solid #666;
+        }
+        .dark-mode .back-button:hover {
+            background: #555;
+        }
+
+        /* The rest of the CSS remains the same as your original file */
+        .hamburger-menu {
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 2;
+            transition: color 0.3s ease;
+        }
+        .hamburger-menu:hover {
+            color: #007bff;
+        }
+
+        /* --- Side Navigation (Hamburger Menu) Styles --- */
+        .side-nav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            right: 0;
+            background-color: #333;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .dark-mode .side-nav {
+            background-color: #1a1a1a;
+        }
+
+        .side-nav.active {
+            width: 250px;
+        }
+
+        .side-nav .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .side-nav .close-btn:hover {
+            color: #007bff;
+        }
+
+        .side-nav a {
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 20px;
+            color: #ddd;
+            display: block;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .side-nav a:hover {
+            color: #f1f1f1;
+            background-color: #555;
+        }
+        .dark-mode .side-nav a:hover {
+            background-color: #2b2b2b;
+        }
+
+        .side-nav .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 20px 20px 32px;
+            border-bottom: 1px solid #555;
+            margin-bottom: 15px;
+        }
+        .side-nav .dark-mode-toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .switch {
+          position: relative;
+          display: inline-block;
+          width: 45px;
+          height: 25px;
+        }
+        .switch input {
+          opacity: 0;
+          width: 0;
+          height: 0;
+        }
+        .slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: #ccc;
+          -webkit-transition: .4s;
+          transition: .4s;
+          border-radius: 25px;
+        }
+        .slider:before {
+          position: absolute;
+          content: "";
+          height: 18px;
+          width: 18px;
+          left: 4px;
+          bottom: 4px;
+          background-color: white;
+          -webkit-transition: .4s;
+          transition: .4s;
+          border-radius: 50%;
+        }
+        input:checked + .slider {
+          background-color: #007bff;
+        }
+        .dark-mode input:checked + .slider {
+            background-color: #00bcd4;
+        }
+        input:focus + .slider {
+          box-shadow: 0 0 1px #007bff;
+        }
+        input:checked + .slider:before {
+          -webkit-transform: translateX(18px);
+          -ms-transform: translateX(18px);
+          transform: translateX(18px);
+        }
+
+        .side-nav .logout-btn-nav {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            margin-left: 10px;
+        }
+        .side-nav .logout-btn-nav:hover {
+            background: #c82333;
+        }
+
+        /* --- Contact Us Page Specific Styles --- */
+        .contact-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        body.dark-mode .contact-container {
+            background: #333;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .contact-container h1 {
+            font-size: 2.5rem;
+            color: #007bff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        body.dark-mode .contact-container h1 {
+            color: #00bcd4;
+        }
+
+        .contact-info-section, .contact-form-section, .social-media-section, .additional-info-section, .map-section {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        /* New styling for the Google Form iframe */
+        .google-form-container {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .google-form-container iframe {
+            width: 100%;
+            height: 959px; /* Adjust height as needed */
+            border: 0;
+        }
+
+        .contact-info-section p, .contact-info-section a, .additional-info-section p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: #555;
+            text-decoration: none;
+        }
+        body.dark-mode .contact-info-section p, body.dark-mode .contact-info-section a, body.dark-mode .additional-info-section p {
+            color: #ddd;
+        }
+        .contact-info-section i, .additional-info-section i {
+            margin-right: 15px;
+            font-size: 1.4rem;
+            color: #007bff;
+        }
+        body.dark-mode .contact-info-section i, body.dark-mode .additional-info-section i {
+            color: #00bcd4;
+        }
+        .contact-info-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Social Media Icon Hover Effect --- */
+        .social-icons-animation-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        body.dark-mode .social-icons-animation-container {
+            background: transparent;
+        }
+
+        .social-icons-animation-container ul {
+            display: flex;
+            position: relative;
+            gap: 50px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .social-icons-animation-container ul li {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+        .social-icons-animation-container ul li:before {
+            content: "";
+            position: absolute;
+            inset: 30px;
+            box-shadow: 0 0 0 10px var(--clr), 0 0 0 20px var(--current-bg), 0 0 0 22px var(--clr);
+            transition: 0.5s;
+        }
+        .social-icons-animation-container ul li:hover:before {
+            inset: 0;
+        }
+
+        .social-icons-animation-container ul li:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--current-bg);
+            transform: rotate(45deg);
+        }
+        .social-icons-animation-container ul li:hover {
+            z-index: 1000;
+            transform: scale(0.75);
+        }
+
+        .social-icons-animation-container ul li a {
+            position: relative;
+            text-decoration: none;
+            color: var(--clr);
+            font-size: 1.5em;
+            z-index: 10;
+            transition: 0.5s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .social-icons-animation-container ul li a i {
+            font-size: 1em;
+        }
+        .social-icons-animation-container ul li a:hover {
+            font-size: 3em;
+            filter: drop-shadow(0 0 20px var(--clr)) drop-shadow(0 0 40px var(--clr))
+                drop-shadow(0 0 60px var(--clr));
+        }
+
+        /* Google Maps Embed */
+        .map-section {
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .map-section h2 {
+            font-size: 1.8rem;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        body.dark-mode .map-section h2 {
+            color: #00bcd4;
+        }
+        .map-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        body.dark-mode .map-container {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .contact-container {
+                padding: 30px 15px;
+                margin: 15px;
+            }
+            .contact-container h1 {
+                font-size: 2rem;
+            }
+            .contact-info-section p, .contact-info-section a, .additional-info-section p {
+                font-size: 1rem;
+            }
+            .contact-info-section i, .additional-info-section i {
+                font-size: 1.2rem;
+            }
+            .social-icons-animation-container ul {
+                gap: 30px;
+            }
+            .social-icons-animation-container ul li {
+                width: 60px;
+                height: 60px;
+            }
+            .social-icons-animation-container ul li:before {
+                inset: 20px;
+            }
+            .social-icons-animation-container ul li a {
+                font-size: 1.2em;
+            }
+            .social-icons-animation-container ul li a:hover {
+                font-size: 2.5em;
+            }
+            .side-nav.active {
+                width: 100%;
+            }
+        }
+        @media (max-width: 480px) {
+            .contact-container {
+                padding: 20px 10px;
+            }
+            .contact-container h1 {
+                font-size: 1.8rem;
+            }
+            .social-icons-animation-container ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .social-icons-animation-container ul li {
+                width: 50px;
+                height: 50px;
+            }
+            .social-icons-animation-container ul li:before {
+                inset: 15px;
+            }
+            .social-icons-animation-container ul li a {
+                font-size: 1em;
+            }
+            .social-icons-animation-container ul li a:hover {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="liveTime"></div>
+        <div id="logo">Typing भारत</div>
+        <div id="liveDate"></div>
+    </header>
+
+    <div class="back-button-container">
+        <a href="main.html" class="back-button">🔙 Back</a>
+    </div>
+
+    <div class="contact-container">
+        <h1>हमसे संपर्क करें</h1>
+        
+        <div class="contact-info-section">
+            <p><i class='bx bxs-user'></i> **नाम:** Kamlesh Buri Mandasi</p>
+            <p><i class='bx bxs-envelope'></i> **ईमेल:** <a href="mailto:typingbharat@zohomail.in">typingbharat@zohomail.in</a></p>
+            <p><i class='bx bxs-phone'></i> **मोबाइल:** <a href="tel:+917597793661">+91 7597793661</a></p>
+            <p><i class='bx bxs-map'></i> **पता:** mandasi, jhunjhunu, rajasthan, India (333705)</p>
+        </div>
+
+        <div class="contact-form-section">
+            <h2>हमें एक संदेश भेजें</h2>
+            <div class="google-form-container">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSds_DyL-7YfTy70uoRvaLi_EMqaPuV-uQ5I-tQogonO9HEK4Q/viewform?embedded=true" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+            </div>
+        </div>
+
+        <div class="social-media-section">
+            <h2>सोशल मीडिया पर हमसे जुड़ें</h2>
+            <div class="social-icons-animation-container">
+                <ul>
+                    <li style="--clr: #c32aa3">
+                      <a href="https://www.instagram.com/typing_bharat" target="_blank" rel="noopener noreferrer">
+                        <i class="bx bxl-instagram"></i>
+                      </a>
+                    </li>
+                    <li style="--clr: #0077B5">
+                      <a href="https://www.linkedin.com/company/typing-bharat/" target="_blank" rel="noopener noreferrer">
+                        <i class="bx bxl-linkedin"></i>
+                      </a>
+                    </li>
+                    <li style="--clr: #1da1f2">
+                      <a href="https://x.com/Typing_Bharat" target="_blank" rel="noopener noreferrer">
+                        <i class="bx bxl-twitter"></i>
+                      </a>
+                    </li>
+                    <li style="--clr: #25d366">
+                      <a href="https://wa.me/917597793661" target="_blank" rel="noopener noreferrer">
+                        <i class="bx bxl-whatsapp"></i>
+                      </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="additional-info-section">
+            <h2>अतिरिक्त जानकारी</h2>
+            <p><i class='bx bx-time'></i> **कार्य घंटे:** सोमवार - शुक्रवार: सुबह 9 बजे से शाम 6 बजे तक (IST)</p>
+             </div>
+
+        <div class="map-section">
+            <h2>हमें मैप पर ढूंढें</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5219.262355219241!2d75.28015047678151!3d28.014872976007723!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3913497f90b2ad55%3A0x7983024b49a1083b!2sTyping%20Bharat!5e1!3m2!1sen!2sin!4v1753808820531!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    width="600" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+
+    <script>
+        // Live Time and Date (Copied from index.html)
+        const liveTime = document.getElementById('liveTime');
+        const liveDate = document.getElementById('liveDate');
+        setInterval(() => {
+          const now = new Date();
+          liveTime.innerText = now.toLocaleTimeString();
+          liveDate.innerText = now.toLocaleDateString();
+        }, 1000);
+
+        // --- Common JavaScript for all pages (Dark Mode) ---
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        
+        // Initialize dark mode from localStorage for all pages
+        function initializeDarkMode() {
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                if(darkModeToggle) darkModeToggle.checked = true;
+            } else {
+                document.body.classList.remove('dark-mode');
+                if(darkModeToggle) darkModeToggle.checked = false;
+            }
+            updateCurrentBgVariable();
+        }
+        window.addEventListener('load', initializeDarkMode);
+
+        if(darkModeToggle){
+            darkModeToggle.addEventListener('change', function() {
+                document.body.classList.toggle('dark-mode', this.checked);
+                localStorage.setItem('darkMode', this.checked);
+                updateCurrentBgVariable();
+            });
+        }
+
+        function updateCurrentBgVariable() {
+            const currentBgColor = getComputedStyle(document.body).backgroundColor;
+            document.documentElement.style.setProperty('--current-bg', currentBgColor);
+        }
+        window.addEventListener('load', updateCurrentBgVariable);
+
+        // NOTE: The form submission alert is no longer needed since you are using a Google Form.
+        // It has been removed.
+    </script>
+</body>
+</html>

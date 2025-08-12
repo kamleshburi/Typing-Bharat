@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Typing Bharat - Hindi Typing Tutor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Kruti Dev 010 Font Definition */
+    @font-face {
+      font-family: 'Kruti Dev 010';
+      src: local('Kruti Dev 010'), 
+           url('https://cdn.jsdelivr.net/gh/gvp/gvp-word-addin@master/Fonts/devanagari/Kruti%20Dev%20010/K010.TTF') format('truetype');
+      font-display: swap;
+    }
+
+    /* General Styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.3s, color 0.3s; /* Smooth transitions for dark mode */
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #333;
+      padding: 20px;
+      line-height: 1.6;
+      display: flex; /* Use flexbox for overall layout */
+      flex-direction: column; /* Stack header, back button, container, footer vertically */
+      min-height: 100vh; /* Ensure body takes full viewport height */
+    }
+
+    body.dark-mode {
+      background: #222;
+      color: #f0f0f0;
+    }
+
+    /* Header and Footer */
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 9px;
+    }
+
+    .dark-mode header, .dark-mode footer {
+      background: #111;
+    }
+
+    #logo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 25px;
+      flex-grow: 1;
+    }
+    
+    /* Back Button Styling */
+    .back-button-container {
+      padding: 10px 20px;
+      width: 100%;
+    }
+
+    .back-button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .back-button:hover {
+      background: #d0d0d0;
+    }
+
+    .dark-mode .back-button {
+      background: #444;
+      color: #fff;
+      border: 1px solid #666;
+    }
+    .dark-mode .back-button:hover {
+      background: #555;
+    }
+
+    /* Main Container */
+    .container {
+      margin-top: 15px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      flex-grow: 1;
+    }
+
+    .dark-mode .container {
+      background: #2b2b2b;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Textareas and Display Box */
+    textarea, #lessonDisplayBox {
+      width: 100%;
+      height: 250px;
+      margin: 10px 0;
+      font-family: 'Kruti Dev 010', Arial, sans-serif;
+      font-size: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+      display: block;
+      outline: none;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+
+    textarea {
+        background: #fff;
+        color: #333;
+        border-radius: 4px;
+    }
+
+    .dark-mode textarea {
+      background: #333;
+      color: #fff;
+      border-color: #555;
+    }
+    
+    #lessonDisplayBox {
+        background: #f9f9f9;
+        color: #333;
+        white-space: pre-wrap;
+        position: relative;
+        border-radius: 4px;
+    }
+
+    .dark-mode #lessonDisplayBox {
+      background: #444;
+      color: #f0f0f0;
+      border-color: #555;
+    }
+
+    .readonly {
+      background: #eee;
+    }
+
+    .dark-mode .readonly {
+      background: #444;
+    }
+
+    /* Controls (Buttons and Select) */
+    .controls {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin: 15px 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button, select {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    button:hover, select:hover {
+        background: #d0d0d0;
+    }
+
+    .dark-mode button, .dark-mode select {
+      background: #444;
+      color: #fff;
+      border: 1px solid #666;
+    }
+    .dark-mode button:hover, .dark-mode select:hover {
+        background: #555;
+    }
+
+    /* Result Popup */
+    #resultPopup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border: 2px solid #007bff;
+      padding: 30px;
+      z-index: 100;
+      font-family: 'Roboto', sans-serif;
+      font-size: 18px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .dark-mode #resultPopup {
+      background: #333;
+      color: #fff;
+      border-color: #00bcd4;
+    }
+
+    #resultPopup h3 {
+        margin-bottom: 15px;
+        color: #007bff;
+        font-size: 24px;
+    }
+    .dark-mode #resultPopup h3 {
+        color: #00bcd4;
+    }
+
+    #resultPopup p {
+        margin-bottom: 8px;
+    }
+
+    #resultPopup button {
+        margin-top: 20px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+    }
+    #resultPopup button:hover {
+        background-color: #0056b3;
+    }
+    .dark-mode #resultPopup button {
+        background-color: #00bcd4;
+    }
+    .dark-mode #resultPopup button:hover {
+        background-color: #008fa0;
+    }
+    
+    #resultPopup hr {
+        border-top: 1px solid #ddd;
+        margin: 15px 0;
+    }
+    .dark-mode #resultPopup hr {
+        border-top: 1px solid #555;
+    }
+
+
+    /* Toggle Switches */
+    .toggle-container {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 100px;
+      margin: 15px 0;
+      justify-content: center;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 8px;
+    }
+    .dark-mode .toggle-container {
+      background: #333;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 28px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #2196F3;
+    }
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+    .toggle-status {
+      min-width: 60px;
+      display: inline-block;
+      text-align: center;
+      font-weight: bold;
+      color: #007bff;
+    }
+    .dark-mode .toggle-status {
+        color: #00bcd4;
+    }
+    .toggle-label {
+      white-space: nowrap;
+      font-size: 15px;
+    }
+
+    /* Highlighting Styles */
+    .highlight-char, .correct-char, .wrong-char {
+        font-family: 'Kruti Dev 010', Arial, sans-serif;
+    }
+
+    .highlight-char {
+      background-color: yellow;
+      color: black;
+      font-weight: bold;
+      padding: 0 1px;
+      border-radius: 2px;
+    }
+    .dark-mode .highlight-char {
+      background-color: #ffcc00;
+    }
+    
+    .wrong-char {
+      color: red;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .dark-mode .wrong-char {
+      color: #ff6666;
+    }
+
+    .correct-char {
+      color: green;
+    }
+    .dark-mode .correct-char {
+      color: #66ff66;
+    }
+
+    .backspace-disabled {
+      color: #ff4444;
+      font-weight: bold;
+    }
+    .wrong-word {
+      color: red;
+      font-weight: bold;
+    }
+
+    /* Timer and Progress Bar Styles */
+    #timerContainer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin: 15px 0;
+      flex-wrap: nowrap;
+    }
+    #timerDisplay {
+      font-size: 28px;
+      font-weight: bold;
+      padding: 8px 20px;
+      border-radius: 8px;
+      background: #f0f0f0;
+      color: #333;
+      min-width: 180px;
+      text-align: center;
+    }
+    .dark-mode #timerDisplay {
+      background: #333;
+      color: #f0f0f0;
+    }
+    #countdown {
+      color: #007bff;
+    }
+    #countdown.warning {
+      color: #ff9800;
+    }
+    #countdown.danger {
+      color: #f44336;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0.5; }
+    }
+    .progress-container {
+      width: 100%;
+      max-width: 400px;
+      height: 12px;
+      background: #e0e0e0;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .dark-mode .progress-container {
+      background: #444;
+    }
+    #typingProgress {
+      height: 100%;
+      background: #4CAF50;
+      width: 0%;
+      transition: width 0.3s;
+      border-radius: 6px;
+    }
+    #typingProgress.warning {
+      background: #FFC107;
+    }
+    #typingProgress.danger {
+      background: #F44336;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        header, footer {
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+        #logo {
+            font-size: 18px;
+        }
+        .container {
+            padding: 10px;
+        }
+        textarea, #lessonDisplayBox {
+            font-size: 18px;
+            height: 200px;
+        }
+        .toggle-container {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .toggle-item {
+            width: 100%;
+            justify-content: space-between;
+        }
+        #timerDisplay {
+            font-size: 22px;
+            min-width: unset;
+        }
+        .progress-container {
+            width: 90%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+        .toggle-label {
+            font-size: 14px;
+        }
+        button, select {
+            width: 100%;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="liveTime"></div>
+    <div id="logo">Typing भारत</div>
+    <div id="liveDate"></div>
+  </header>
+
+  <div class="back-button-container">
+    <a href="main.html" class="back-button">🔙 Back</a>
+  </div>
+
+  <div class="container">
+    <div id="timerContainer" style="display:none;">
+      <div id="timerDisplay">समय बचा है: <span id="countdown">00:00</span></div>
+      <div class="progress-container">
+        <div id="typingProgress" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <div class="toggle-container">
+      <div class="toggle-item">
+        <label class="switch">
+          <input type="checkbox" id="autoScrollToggle" checked>
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">ऑटो स्क्रॉल</span>
+        <span class="toggle-status" id="autoScrollStatus">ON</span>
+      </div>
+      
+      <div class="toggle-item">
+        <label class="switch">
+          <input type="checkbox" id="highlightToggle" checked>
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">हाइलाइट</span>
+        <span class="toggle-status" id="highlightStatus">ON</span>
+      </div>
+      
+      <div class="toggle-item">
+        <label class="switch">
+          <input type="checkbox" id="backspaceToggle" checked>
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">बैकस्पेस</span>
+        <span class="toggle-status" id="backspaceStatus">ON</span>
+      </div>
+    </div>
+
+    <textarea id="lessonInputBox" placeholder="यहां अपना लेसन पेस्ट करें---"></textarea> 
+
+    <div id="lessonDisplayBox" class="readonly" style="display:none;"></div> 
+    
+    <textarea id="inputBox" class="readonly" readonly placeholder="यहां टाइप करना शुरू करें---"></textarea>
+
+    <div class="controls">
+      <select id="lessonSelect">
+          <option value="">लेसन चुनें</option>
+      </select>
+
+      <select id="timerSelect">
+        <option value="">समय चुनें</option>
+        <option value="1">1 मिनट</option>
+        <option value="2">2 मिनट</option>
+        <option value="3">3 मिनट</option>
+        <option value="4">4 मिनट</option>
+        <option value="5">5 मिनट</option>
+        <option value="6">6 मिनट</option>
+        <option value="7">7 मिनट</option>
+        <option value="8">8 मिनट</option>
+        <option value="9">9 मिनट</option>
+        <option value="10">10 मिनट</option>
+        <option value="11">11 मिनट</option>
+        <option value="12">12 मिनट</option>
+        <option value="13">13 मिनट</option>
+        <option value="14">14 मिनट</option>
+        <option value="15">15 मिनट</option>
+        <option value="20">20 मिनट</option>
+        <option value="25">25 मिनट</option>
+        <option value="30">30 मिनट</option>
+        <option value="60">60 मिनट</option>
+      </select>
+      
+      <button onclick="loadLessonFromPasteArea()">लोड करें</button>
+      
+      <button onclick="startTyping()">शुरू करें</button>
+      <button onclick="pauseTyping()">रोकें</button>
+      <button onclick="stopTyping()">बंद करें</button>
+    </div>
+  </div>
+
+  <div id="resultPopup"></div>
+
+  <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+  <script>
+    // Live Time and Date Display
+    const liveTime = document.getElementById('liveTime');
+    const liveDate = document.getElementById('liveDate');
+    setInterval(() => {
+      const now = new Date();
+      liveTime.innerText = now.toLocaleTimeString();
+      liveDate.innerText = now.toLocaleDateString();
+    }, 1000);
+
+    // DOM Elements
+    const lessonInputBox = document.getElementById('lessonInputBox'); 
+    const lessonDisplayBox = document.getElementById('lessonDisplayBox'); 
+    const inputBox = document.getElementById('inputBox'); 
+    const resultPopup = document.getElementById('resultPopup');
+    const timerSelect = document.getElementById('timerSelect');
+    const timerContainer = document.getElementById('timerContainer');
+    const countdownDisplay = document.getElementById('countdown');
+    const progressBar = document.getElementById('typingProgress');
+    const lessonSelect = document.getElementById('lessonSelect');
+
+    // Toggle Elements
+    const autoScrollToggle = document.getElementById('autoScrollToggle');
+    const highlightToggle = document.getElementById('highlightToggle');
+    const backspaceToggle = document.getElementById('backspaceToggle');
+    
+    // Status Display Elements for Toggles
+    const autoScrollStatus = document.getElementById('autoScrollStatus');
+    const highlightStatus = document.getElementById('highlightStatus');
+    const backspaceStatus = document.getElementById('backspaceStatus');
+
+    // Core Variables for Typing Logic
+    let originalText = ''; 
+    let mainTimerTimeout = null; 
+    let countdownInterval = null; 
+    let preTypingCountdownInterval = null; 
+    let preTypingCountdown = 3; 
+
+    let startTime; 
+    let pausedTime = 0; 
+    let isPaused = false; 
+    let backspaceEnabled = true;
+    let highlightEnabled = true;
+    let autoScrollEnabled = true;
+    let totalTimeInSeconds = 0; 
+    let correctChars = 0; 
+    let backspaceCount = 0; 
+    let totalTypedChars = 0;
+    let incorrectChars = 0;
+    let correctWords = 0;
+    let incorrectWords = 0;
+
+    const languageFolder = 'hindi'; 
+
+    // --- Initialization ---
+
+    function initializeSettings() {
+      // Load Dark Mode setting from localStorage and apply it
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark-mode');
+      }
+
+      // Load Auto Scroll setting
+      if (localStorage.getItem('autoScroll') === 'false') {
+        autoScrollToggle.checked = false;
+        autoScrollEnabled = false;
+        autoScrollStatus.textContent = 'OFF';
+      }
+      // Load Highlight setting
+      if (localStorage.getItem('highlight') === 'false') {
+        highlightToggle.checked = false;
+        highlightEnabled = false;
+        highlightStatus.textContent = 'OFF';
+      }
+      // Load Backspace setting
+      if (localStorage.getItem('backspace') === 'false') {
+        backspaceToggle.checked = false;
+        backspaceEnabled = false;
+        backspaceStatus.textContent = 'OFF';
+        backspaceStatus.classList.add('backspace-disabled');
+      }
+
+      populateLessonSelect();
+    }
+
+    // --- Event Listeners ---
+    lessonInputBox.addEventListener('paste', e => { });
+    lessonInputBox.addEventListener('cut', e => { }); 
+    lessonInputBox.addEventListener('copy', e => { }); 
+
+    inputBox.addEventListener('paste', e => e.preventDefault()); 
+    inputBox.addEventListener('cut', e => e.preventDefault());
+    inputBox.addEventListener('copy', e => e.preventDefault());
+
+    inputBox.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace') {
+        backspaceCount++; 
+        if (!backspaceEnabled) {
+          e.preventDefault(); 
+        }
+      }
+    });
+    
+    inputBox.addEventListener('input', handleTyping);
+    
+    // Toggle switch event listeners
+    autoScrollToggle.addEventListener('change', toggleAutoScroll);
+    highlightToggle.addEventListener('change', toggleHighlight);
+    backspaceToggle.addEventListener('change', toggleBackspace);
+
+    lessonSelect.addEventListener('change', loadSelectedLessonFromFile);
+
+    window.addEventListener('load', initializeSettings);
+
+    // --- Toggle Functions ---
+    // Removed the toggleDarkMode function and its listener from this page
+    // as it's now controlled by the settings page.
+
+    function toggleAutoScroll() {
+      autoScrollEnabled = autoScrollToggle.checked;
+      autoScrollStatus.textContent = autoScrollEnabled ? 'ON' : 'OFF';
+      localStorage.setItem('autoScroll', autoScrollEnabled);
+      if (originalText && autoScrollEnabled) {
+        displayLessonWithHighlight(); 
+      }
+    }
+
+    function toggleHighlight() {
+      highlightEnabled = highlightToggle.checked;
+      highlightStatus.textContent = highlightEnabled ? 'ON' : 'OFF';
+      localStorage.setItem('highlight', highlightEnabled);
+      if (originalText) { 
+          displayLessonWithHighlight(); 
+      }
+    }
+
+    function toggleBackspace() {
+      backspaceEnabled = backspaceToggle.checked;
+      backspaceStatus.textContent = backspaceEnabled ? 'ON' : 'OFF';
+      backspaceStatus.classList.toggle('backspace-disabled', !backspaceEnabled);
+      localStorage.setItem('backspace', backspaceEnabled);
+    }
+
+    // --- Typing Logic Functions ---
+
+    function handleTyping() {
+      updateProgressBar();
+      displayLessonWithHighlight(); 
+      if (autoScrollEnabled) {
+        inputBox.scrollTop = inputBox.scrollHeight;
+      }
+      if (inputBox.value.length >= originalText.length && originalText.length > 0) { 
+          stopTyping();
+      }
+    }
+
+    function updateProgressBar() {
+      if (!originalText) return;
+      const typedLength = inputBox.value.length;
+      const totalLength = originalText.length;
+      const progressPercent = (typedLength / totalLength) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+      progressBar.className = 'progress-bar'; 
+      if (progressPercent > 75) {
+        progressBar.classList.add('danger');
+      } else if (progressPercent > 50) {
+        progressBar.classList.add('warning');
+      }
+    }
+
+    function displayLessonWithHighlight() {
+        if (!originalText) {
+            lessonDisplayBox.innerHTML = ''; 
+            return;
+        }
+
+        const typedText = inputBox.value;
+        let highlightedHtml = '';
+        correctChars = 0; 
+
+        for (let i = 0; i < originalText.length; i++) {
+            const originalChar = originalText[i];
+            const typedChar = typedText[i];
+
+            if (highlightEnabled) {
+                if (i < typedText.length) { 
+                    if (originalChar === typedChar) {
+                        highlightedHtml += `<span class="correct-char">${originalChar}</span>`;
+                        correctChars++;
+                    } else {
+                        highlightedHtml += `<span class="wrong-char">${originalChar}</span>`;
+                    }
+                } else if (i === typedText.length) { 
+                    highlightedHtml += `<span class="highlight-char">${originalChar}</span>`;
+                } else { 
+                    highlightedHtml += originalChar;
+                }
+            } else { 
+                highlightedHtml += originalChar;
+            }
+        }
+        lessonDisplayBox.innerHTML = highlightedHtml;
+
+        if (autoScrollEnabled) {
+            let targetElement = null;
+            if (highlightEnabled) {
+                targetElement = lessonDisplayBox.querySelector('.highlight-char') || 
+                                lessonDisplayBox.querySelector('.wrong-char:last-of-type') || 
+                                lessonDisplayBox.querySelector('.correct-char:last-of-type');
+            } else {
+                const currentTypedIndex = typedText.length;
+                const totalTextLength = originalText.length;
+
+                if (totalTextLength > 0 && currentTypedIndex > 0) {
+                    const scrollPercentage = currentTypedIndex / totalTextLength;
+                    lessonDisplayBox.scrollTop = lessonDisplayBox.scrollHeight * scrollPercentage - (lessonDisplayBox.clientHeight / 2);
+                } else if (typedText.length === 0) {
+                    lessonDisplayBox.scrollTop = 0; 
+                }
+                return;
+            }
+
+            if (targetElement) {
+                const elementTop = targetElement.offsetTop;
+                const elementHeight = targetElement.offsetHeight;
+                const containerHeight = lessonDisplayBox.clientHeight;
+                const currentScrollTop = lessonDisplayBox.scrollTop;
+
+                if (elementTop < currentScrollTop || (elementTop + elementHeight) > (currentScrollTop + containerHeight)) {
+                    lessonDisplayBox.scrollTop = elementTop - (containerHeight / 2) + (elementHeight / 2);
+                }
+            } else if (typedText.length === originalText.length) {
+                lessonDisplayBox.scrollTop = lessonDisplayBox.scrollHeight;
+            }
+        }
+    }
+
+    function loadLessonFromPasteArea() {
+      originalText = lessonInputBox.value.trim();
+      
+      if (originalText.length < 1) {
+          alert('कृपया टाइपिंग के लिए कुछ टेक्स्ट पेस्ट करें।');
+          return;
+      }
+      
+      lessonInputBox.style.display = 'none';
+      lessonDisplayBox.style.display = 'block';
+
+      inputBox.value = ''; 
+      inputBox.setAttribute('readonly', 'true'); 
+      inputBox.focus(); 
+      
+      progressBar.style.width = '0%';
+      progressBar.className = 'progress-bar';
+      correctChars = 0;
+      backspaceCount = 0; 
+
+      displayLessonWithHighlight(); 
+      lessonSelect.value = '';
+    }
+
+    function startTyping() {
+      if (!originalText) return alert('पहले लेसन लोड करें।');
+      if (!timerSelect.value) return alert('टाइमर चुनें।');
+      
+      if (mainTimerTimeout || isPaused) {
+          return; 
+      }
+
+      inputBox.setAttribute('readonly', 'true'); 
+      inputBox.value = ''; 
+      
+      timerContainer.style.display = 'flex';
+      
+      preTypingCountdown = 3; 
+      countdownDisplay.textContent = preTypingCountdown;
+      countdownDisplay.classList.add('danger'); 
+
+      preTypingCountdownInterval = setInterval(() => {
+        preTypingCountdown--;
+        if (preTypingCountdown > 0) {
+          countdownDisplay.textContent = preTypingCountdown;
+        } else if (preTypingCountdown === 0) {
+          countdownDisplay.textContent = 'शुरू करें!'; 
+        } else {
+          clearInterval(preTypingCountdownInterval); 
+          countdownDisplay.classList.remove('danger'); 
+          
+          inputBox.removeAttribute('readonly'); 
+          inputBox.focus(); 
+
+          startTime = new Date(); 
+          totalTimeInSeconds = parseInt(timerSelect.value) * 60; 
+          updateCountdown(); 
+          mainTimerTimeout = setTimeout(stopTyping, totalTimeInSeconds * 1000); 
+          countdownInterval = setInterval(updateCountdown, 1000); 
+        }
+      }, 1000);
+    }
+
+    function updateCountdown() {
+      const minutes = Math.floor(totalTimeInSeconds / 60);
+      const seconds = totalTimeInSeconds % 60;
+      countdownDisplay.textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      countdownDisplay.className = ''; 
+      if (totalTimeInSeconds <= 10) {
+        countdownDisplay.classList.add('danger');
+      } else if (totalTimeInSeconds <= 30) {
+        countdownDisplay.classList.add('warning');
+      }
+      
+      if (totalTimeInSeconds <= 0) {
+        clearInterval(countdownInterval); 
+        stopTyping(); 
+      } else {
+        totalTimeInSeconds--; 
+      }
+    }
+
+    function pauseTyping() {
+        if (preTypingCountdownInterval) {
+            clearInterval(preTypingCountdownInterval);
+            preTypingCountdownInterval = null;
+            countdownDisplay.textContent = '00:00'; 
+            countdownDisplay.classList.remove('danger');
+            inputBox.setAttribute('readonly', 'true'); 
+            return; 
+        }
+
+        if (!mainTimerTimeout && !isPaused) return; 
+
+        if (isPaused) { 
+            const timePassedBeforePause = pausedTime;
+            const totalDurationMs = parseInt(timerSelect.value) * 60000;
+            const remainingMs = totalDurationMs - timePassedBeforePause;
+
+            if (remainingMs <= 0) { 
+                stopTyping(); 
+                return;
+            }
+
+            totalTimeInSeconds = Math.floor(remainingMs / 1000); 
+            updateCountdown();
+            mainTimerTimeout = setTimeout(stopTyping, remainingMs); 
+            countdownInterval = setInterval(updateCountdown, 1000);
+            isPaused = false; 
+            startTime = new Date() - timePassedBeforePause; 
+            inputBox.removeAttribute('readonly'); 
+            inputBox.focus();
+        } else { 
+            clearTimeout(mainTimerTimeout); 
+            clearInterval(countdownInterval); 
+            pausedTime = new Date() - startTime; 
+            isPaused = true;
+            inputBox.setAttribute('readonly', 'true'); 
+        }
+    }
+
+    function stopTyping() {
+      clearTimeout(mainTimerTimeout); 
+      clearInterval(countdownInterval); 
+      clearInterval(preTypingCountdownInterval); 
+
+      mainTimerTimeout = null;
+      countdownInterval = null;
+      preTypingCountdownInterval = null;
+      isPaused = false;
+      pausedTime = 0;
+      inputBox.setAttribute('readonly', 'true'); 
+      timerContainer.style.display = 'none'; 
+
+      const cleanOriginalText = originalText.replace(/\s+/g, ' ').trim(); 
+      const typedText = inputBox.value;
+      
+      let totalTypedChars = typedText.length;
+      let incorrectChars = 0;
+
+      for (let i = 0; i < Math.min(totalTypedChars, cleanOriginalText.length); i++) {
+          if (typedText[i] !== cleanOriginalText[i]) {
+              incorrectChars++;
+          }
+      }
+      
+      const originalWords = cleanOriginalText.split(' ');
+      const typedWords = typedText.split(' ');
+      
+      correctWords = 0;
+      incorrectWords = 0;
+
+      for (let i = 0; i < typedWords.length; i++) {
+          if (originalWords[i] && typedWords[i] === originalWords[i]) {
+              correctWords++;
+          } else {
+              incorrectWords++;
+          }
+      }
+
+      const totalSelectedTimeSeconds = parseInt(timerSelect.value) * 60;
+      const timeElapsedSeconds = totalSelectedTimeSeconds - totalTimeInSeconds; 
+
+      let grossWPM = 0;
+      let netWPM = 0;
+      let accuracy = 0;
+
+      const timeTakenMinutesForWPM = timeElapsedSeconds / 60;
+      if (timeTakenMinutesForWPM > 0) {
+          grossWPM = Math.round((totalTypedChars / 5) / timeTakenMinutesForWPM);
+      }
+      
+      if (timeTakenMinutesForWPM > 0) {
+          netWPM = Math.round(((totalTypedChars - incorrectChars) / 5) / timeTakenMinutesForWPM);
+      }
+
+      if (totalTypedChars > 0) {
+          accuracy = Math.round((correctChars / totalTypedChars) * 100);
+      } else if (cleanOriginalText.length === 0) { 
+          accuracy = 100; 
+      }
+
+      const displayMinutes = Math.floor(timeElapsedSeconds / 60);
+      const displaySeconds = timeElapsedSeconds % 60;
+      const formattedTimeTaken = `${displayMinutes}:${displaySeconds.toString().padStart(2, '0')}`;
+      
+      resultPopup.innerHTML = `
+        <h3>टाइपिंग परिणाम</h3>
+        <p>कुल समय: ${timerSelect.value} मिनट</p>
+        <p>लिया गया समय: ${formattedTimeTaken}</p>
+        <hr>
+        <h4>कैरेक्टर-आधारित गणना</h4>
+        <p>शुद्धता: ${accuracy}%</p>
+        <p>सही कैरेक्टर: ${correctChars}</p>
+        <p>गलत कैरेक्टर: ${incorrectChars}</p>
+        <hr>
+        <h4>टाइपिंग स्पीड</h4>
+        <p>ग्रॉस WPM: ${grossWPM}</p>
+        <p>नेट WPM: ${netWPM}</p>
+        <hr>
+        <h4>वास्तविक शब्द गणना</h4>
+        <p>सही शब्द: ${correctWords}</p>
+        <p>गलत शब्द: ${incorrectWords}</p>
+        <hr>
+        <p>बैकस्पेस प्रेस: ${backspaceCount}</p>
+        <p>बैकस्पेस मोड: ${backspaceEnabled ? 'ON' : 'OFF'}</p>
+        <br><button onclick="document.getElementById('resultPopup').style.display='none'; resetTypingTutor();">बंद करें</button>
+      `;
+      resultPopup.style.display = 'block'; 
+    }
+
+    function resetTypingTutor() {
+        clearTimeout(mainTimerTimeout);
+        clearInterval(countdownInterval);
+        clearInterval(preTypingCountdownInterval);
+
+        mainTimerTimeout = null;
+        countdownInterval = null;
+        preTypingCountdownInterval = null;
+        isPaused = false;
+        pausedTime = 0;
+        preTypingCountdown = 3; 
+
+        lessonInputBox.style.display = 'block'; 
+        lessonDisplayBox.style.display = 'none'; 
+        lessonInputBox.value = ''; 
+        inputBox.value = ''; 
+        inputBox.setAttribute('readonly', 'true'); 
+        lessonDisplayBox.innerHTML = ''; 
+        originalText = ''; 
+        
+        progressBar.style.width = '0%'; 
+        progressBar.className = 'progress-bar'; 
+        countdownDisplay.textContent = '00:00'; 
+        countdownDisplay.className = ''; 
+        timerSelect.value = ''; 
+        lessonSelect.value = '';
+        timerContainer.style.display = 'none'; 
+        
+        correctChars = 0; 
+        backspaceCount = 0; 
+        correctWords = 0;
+        incorrectWords = 0;
+
+        lessonInputBox.placeholder = 'यहां अपना लेसन पेस्ट करें---';
+        inputBox.placeholder = 'यहां टाइप करना शुरू करें---';
+    }
+
+    function populateLessonSelect() {
+        lessonSelect.innerHTML = '';
+
+        let defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'लेसन चुनें';
+        lessonSelect.appendChild(defaultOption);
+
+        for (let i = 1; i <= 50; i++) {
+            let option = document.createElement('option');
+            option.value = i;
+            option.textContent = `लेसन ${i}`;
+            lessonSelect.appendChild(option);
+        }
+    }
+
+    async function loadSelectedLessonFromFile() {
+        const selectedLessonNumber = lessonSelect.value;
+        if (!selectedLessonNumber) {
+            resetTypingTutor();
+            return;
+        }
+
+        const filePath = `./lessons/${languageFolder}/lesson${selectedLessonNumber}.txt`;
+
+        try {
+            const response = await fetch(filePath);
+            if (!response.ok) {
+                throw new Error(`लेसन लोड करने में विफल रहा: ${response.status} ${response.statusText}`);
+            }
+            const lessonText = await response.text();
+            
+            lessonInputBox.value = lessonText.trim();
+            
+            inputBox.value = ''; 
+            inputBox.setAttribute('readonly', 'true'); 
+            
+            progressBar.style.width = '0%';
+            progressBar.className = 'progress-bar';
+            correctChars = 0;
+            backspaceCount = 0; 
+
+            originalText = lessonText.trim();
+            lessonInputBox.style.display = 'none'; 
+            lessonDisplayBox.style.display = 'block';
+            displayLessonWithHighlight(); 
+            originalText = '';
+            
+            alert(`लेसन ${selectedLessonNumber} लोड हो गया है। कृपया 'लोड करें' बटन पर क्लिक करें।`);
+
+        } catch (error) {
+            console.error('लेसन फ़ाइल लोड करने में त्रुटि:', error);
+            alert(`लेसन ${selectedLessonNumber} लोड नहीं कर सका। कृपया सुनिश्चित करें कि फ़ाइल "${filePath}" पर मौजूद है। (त्रुटि: ${error.message})`);
+            resetTypingTutor();
+        }
+    }
+  </script>
+</body>
+</html>

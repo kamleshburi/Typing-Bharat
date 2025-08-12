@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Typing Bharat - नियम और शर्तें</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    /* Common Styles (from main.html and other pages) */
+    @font-face {
+      font-family: 'Kruti Dev 010';
+      src: local('Kruti Dev 010'), 
+           url('https://cdn.jsdelivr.net/gh/gvp/gvp-word-addin@master/Fonts/devanagari/Kruti%20Dev%20010/K010.TTF') format('truetype');
+      font-display: swap;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+    body {
+      background: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.dark-mode {
+      background: #222;
+      color: #f0f0f0;
+    }
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      flex-wrap: wrap;
+    }
+    .dark-mode header, .dark-mode footer {
+      background: #111;
+    }
+    #logo {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      flex-grow: 1;
+    }
+
+    /* Back Button Styling */
+    .back-button-container {
+      padding: 10px 20px;
+      width: 100%;
+    }
+    .back-button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .back-button:hover {
+      background: #d0d0d0;
+    }
+    .dark-mode .back-button {
+      background: #444;
+      color: #fff;
+      border: 1px solid #666;
+    }
+    .dark-mode .back-button:hover {
+      background: #555;
+    }
+
+    /* Page Specific Styling */
+    .policy-content {
+      flex: 1;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow-y: auto; /* Enable scrolling for long content */
+    }
+    .dark-mode .policy-content {
+      background: #2b2b2b;
+      color: #f0f0f0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .policy-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #007bff;
+      text-align: center;
+    }
+    .dark-mode .policy-content h1 {
+      color: #00bcd4;
+    }
+    .policy-content h2 {
+      font-size: 1.8rem;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: #007bff;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    .dark-mode .policy-content h2 {
+      color: #00bcd4;
+      border-color: #444;
+    }
+    .policy-content p, .policy-content ul, .policy-content ol {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+    .policy-content ul, .policy-content ol {
+        margin-left: 20px;
+        padding-left: 0;
+    }
+    .policy-content ul li, .policy-content ol li {
+      margin-bottom: 8px;
+    }
+    .policy-content strong {
+      color: #555;
+    }
+    .dark-mode .policy-content strong {
+      color: #ccc;
+    }
+    .policy-content a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .dark-mode .policy-content a {
+      color: #00bcd4;
+    }
+    .policy-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        header, footer {
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+        #logo {
+            font-size: 18px;
+        }
+        .policy-content {
+            padding: 20px;
+            margin: 10px auto;
+        }
+        .policy-content h1 {
+            font-size: 2rem;
+        }
+        .policy-content h2 {
+            font-size: 1.6rem;
+        }
+        .policy-content p, .policy-content ul li, .policy-content ol li {
+            font-size: 1rem;
+        }
+    }
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+        .back-button-container {
+            padding: 5px 10px;
+        }
+        .policy-content {
+            padding: 15px;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="liveTime"></div>
+    <div id="logo">Typing Bharat</div>
+    <div id="liveDate"></div>
+  </header>
+
+  <div class="back-button-container">
+    <a href="main.html" class="back-button">🔙 होम</a>
+  </div>
+
+  <div class="policy-content">
+    <h1>Typing Bharat - नियम और शर्तें</h1>
+    <p>यह पेज उन नियमों और शर्तों (Terms and Conditions) को बताता है जिनके तहत आप हमारी वेबसाइट और सेवाओं का उपयोग कर सकते हैं। हमारी सेवाओं का उपयोग करके, आप इन नियमों और शर्तों से सहमत होते हैं। यदि आप इन नियमों से सहमत नहीं हैं, तो कृपया हमारी सेवाओं का उपयोग न करें।</p>
+
+    <h2>1. सेवा का उपयोग</h2>
+    <p>Typing Bharat का उपयोग केवल व्यक्तिगत, गैर-व्यावसायिक उद्देश्य के लिए है। आप हमारी सेवा का उपयोग किसी भी अवैध या अनधिकृत उद्देश्य के लिए नहीं कर सकते हैं। आप हमारी सेवा का दुरुपयोग, हस्तक्षेप, या बाधित नहीं करेंगे।</p>
+    <ul>
+        <li>आप अपनी टाइपिंग प्रगति को ट्रैक करने के लिए एक खाता (account) बना सकते हैं।</li>
+        <li>आपका खाता और पासवर्ड सुरक्षित रखना आपकी जिम्मेदारी है।</li>
+        <li>आप हमारी वेबसाइट पर कोई भी आपत्तिजनक, अवैध या कॉपीराइट-उल्लंघन वाली सामग्री अपलोड नहीं कर सकते हैं।</li>
+    </ul>
+
+    <h2>2. बौद्धिक संपदा अधिकार (Intellectual Property Rights)</h2>
+    <p>Typing Bharat वेबसाइट पर मौजूद सभी सामग्री, जिसमें टेक्स्ट, ग्राफ़िक्स, लोगो, आइकन, और सॉफ़्टवेयर शामिल हैं, Typing Bharat की संपत्ति हैं। आप हमारी स्पष्ट अनुमति के बिना इस सामग्री को कॉपी, वितरित, या संशोधित नहीं कर सकते हैं।</p>
+
+    <h2>3. गोपनीयता नीति (Privacy Policy)</h2>
+    <p>हम आपकी गोपनीयता (privacy) को बहुत महत्व देते हैं। हमारी गोपनीयता नीति बताती है कि हम आपकी जानकारी कैसे एकत्र, उपयोग और सुरक्षित रखते हैं। कृपया हमारी <a href="privacy.html">गोपनीयता नीति</a> को ध्यान से पढ़ें।</p>
+
+    <h2>4. वारंटी का अस्वीकरण (Disclaimer of Warranties)</h2>
+    <p>Typing Bharat "जैसा है" (as is) के आधार पर प्रदान किया जाता है। हम यह गारंटी नहीं देते हैं कि हमारी सेवा निर्बाध (uninterrupted) या त्रुटि-मुक्त (error-free) होगी। हम अपनी सेवा के उपयोग से प्राप्त परिणामों के बारे में कोई वारंटी नहीं देते हैं।</p>
+
+    <h2>5. देयता की सीमा (Limitation of Liability)</h2>
+    <p>किसी भी परिस्थिति में, Typing Bharat या उसके निर्माता किसी भी प्रत्यक्ष, अप्रत्यक्ष, आकस्मिक, या विशेष क्षति के लिए जिम्मेदार नहीं होंगे, जो आपकी सेवा के उपयोग या उपयोग करने में असमर्थता से उत्पन्न होती है।</p>
+
+    <h2>6. नियमों में बदलाव</h2>
+    <p>हमें इन नियमों और शर्तों को किसी भी समय अपडेट करने का अधिकार है। बदलाव प्रभावी होने के बाद हमारी सेवाओं का उपयोग जारी रखना, उन बदलावों को आपकी स्वीकृति माना जाएगा।</p>
+    
+    <h2>7. संपर्क</h2>
+    <p>यदि आपके इन नियमों और शर्तों के बारे में कोई प्रश्न हैं, तो कृपया हमसे <a href="contact.html">संपर्क करें</a>।</p>
+  </div>
+
+  <footer>
+    <div>Powered by: Kamlesh Buri Mandasi</div>
+    <div>Copyright: ©️ <span id="currentYear"></span> All rights are reserved by Typing Bharat</div>
+</footer> 
+<script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+
+  <script>
+    // Live Time and Date
+    const liveTime = document.getElementById('liveTime');
+    const liveDate = document.getElementById('liveDate');
+    setInterval(() => {
+      const now = new Date();
+      liveTime.innerText = now.toLocaleTimeString();
+      liveDate.innerText = now.toLocaleDateString();
+    }, 1000);
+
+    // Dark Mode Toggle (for consistency, though no toggle button on this page)
+    const darkModeToggle = document.createElement('input');
+    darkModeToggle.type = 'checkbox';
+    darkModeToggle.id = 'darkModeToggle';
+
+    // Apply dark mode if already set in localStorage
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>
